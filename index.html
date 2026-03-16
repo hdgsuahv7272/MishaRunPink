@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mishka Funny Game Runner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game-container">
+<!-- Кнопка звука -->
+<button id="sound-toggle" onclick="toggleSound()">🔊 Звук вкл</button>
+
+<!-- Главное меню -->
+<div id="menu-screen" class="screen">
+<h1>🐻 MISHKA FUNNY<br>GAME RUNNER</h1>
+<div class="stats">
+<div class="coin-display">💰 <span id="coin-count">0</span></div>
+<div class="record-display">🏆 <span id="menu-record">0</span></div>
+</div>
+<button class="menu-btn" onclick="playGame()">▶ СТАРТ</button>
+<button class="menu-btn" onclick="showScreen('character-picker')">👤 ВЫБОР МИШАНИ</button>
+<button class="menu-btn wheel-btn" onclick="showScreen('wheel-screen')">🎡 КОЛЕСО (5💰)</button>
+</div>
+
+<!-- Выбор персонажа -->
+<div id="character-picker" class="screen" style="display: none;">
+<h2>Выбери Мишаню</h2>
+<div class="characters">
+<div class="char-card" id="char1" onclick="selectCharacter(1)">
+<img src="img/mishanya1.png" alt="Мишаня в очках" onerror="this.src='https://via.placeholder.com/100x100?text=👓'">
+<p>Мишаня в очках</p>
+</div>
+<div class="char-card" id="char2" onclick="trySelectCharacter(2)">
+<img src="img/mishanya2.png" alt="Мишаня в шапочке" onerror="this.src='https://via.placeholder.com/100x100?text=🧢'">
+<p id="char2-text">Мишаня в шапочке 🔒</p>
+</div>
+<div class="char-card" id="char3" onclick="trySelectCharacter(3)">
+<img src="img/mishanya3.png" alt="Мишаня вампир" onerror="this.src='https://via.placeholder.com/100x100?text=🧛'">
+<p id="char3-text">Мишаня вампир 🔒</p>
+</div>
+</div>
+<button class="back-btn" onclick="showScreen('menu-screen')">⬅ НАЗАД</button>
+</div>
+
+<!-- КОЛЕСО ФОРТУНЫ -->
+<div id="wheel-screen" class="screen" style="display: none;">
+<h2>🎡 КОЛЕСО</h2>
+<div class="wheel-info">
+<p>💰 <span id="coins-display">0</span></p>
+<p>🎲 Кручение: <span class="highlight">5💰</span></p>
+<p class="small-text">🔴 Красный = пусто</p>
+</div>
+
+<div class="wheel-container">
+<canvas id="wheelCanvas" width="300" height="300"></canvas>
+<button class="spin-btn" onclick="spinWheel()" id="spinBtn">🎲 КРУТИТЬ (5💰)</button>
+</div>
+
+<div class="prize-display" id="prizeMessage"></div>
+<button class="back-btn" onclick="showScreen('menu-screen')">⬅ НАЗАД</button>
+</div>
+
+<!-- ИГРОВОЕ ПОЛЕ -->
+<canvas id="gameCanvas" width="800" height="300" style="display: none;"></canvas>
+
+<!-- МОБИЛЬНАЯ КНОПКА ПРЫЖКА -->
+<div id="mobile-controls" style="display: none;">
+<button id="jump-btn" class="jump-button" ontouchstart="mobileJump()">⬆️ ПРЫЖОК</button>
+</div>
+
+<!-- Game Over -->
+<div id="gameover-screen" class="screen" style="display: none;">
+<h2>😵 GAME OVER</h2>
+<p>Счет: <span id="final-score">0</span></p>
+<p>💰 <span id="final-coins">0</span> монет</p>
+<p class="record-text">🏆 <span id="gameover-record">0</span></p>
+<div class="gameover-btns">
+<button class="menu-btn" onclick="restartGame()">🔄 ЕЩЕ РАЗ</button>
+<button class="menu-btn" onclick="goToMainMenu()">🏠 МЕНЮ</button>
+</div>
+</div>
+</div>
+
+<!-- Аудио -->
+<audio id="deathSound" preload="auto">
+<source src="sounds/death.mp3" type="audio/mpeg">
+</audio>
+<audio id="wheelSound" preload="auto">
+<source src="sounds/wheel.mp3" type="audio/mpeg">
+</audio>
+<audio id="coinSound" preload="auto">
+<source src="sounds/coin.mp3" type="audio/mpeg">
+</audio>
+
+<script src="game.js"></script>
+</body>
+</html>
